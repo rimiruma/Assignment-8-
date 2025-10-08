@@ -1,0 +1,112 @@
+import { useEffect, useState } from "react";
+import { FaDownload, FaStar } from "react-icons/fa";
+import { toast } from "react-toastify";
+
+const MyInstallationPage = () => {
+  const [installedApps, setInstalledApps] = useState([]);
+  const [sortOption, setSortOption] = useState("default");
+
+  // 🟩 Load installed apps from localStorage
+  useEffect(() => {
+    const storedApps = JSON.parse(localStorage.getItem("installedApps")) || [];
+    setInstalledApps(storedApps);
+  }, []);
+
+  // 🟥 Uninstall Function
+  const handleUninstall = (id, title) => {
+    const updated = installedApps.filter((a) => a.id !== id);
+    localStorage.setItem("installedApps", JSON.stringify(updated));
+    setInstalledApps(updated);
+    toast.warn(`${title} uninstalled.`);
+  };
+
+  // 🔹 Sort logic
+  const handleSort = (option) => {
+    let sortedApps = [...installedApps];
+
+    if (option === "size-asc") {
+      sortedApps.sort((a, b) => a.size - b.size);
+    } else if (option === "size-desc") {
+      sortedApps.sort((a, b) => b.size - a.size);
+    } else if (option === "name") {
+      sortedApps.sort((a, b) => a.title.localeCompare(b.title));
+    }
+
+    setInstalledApps(sortedApps);
+    setSortOption(option);
+  };
+
+  return (
+    <div className="max-w-6xl mx-auto py-10 px-6">
+      {/* 🔹 Header Row */}
+      <div className="flex flex-col md:flex-row justify-between items-center mb-8">
+        <h2 className="text-2xl font-semibold text-gray-800 mb-3 md:mb-0">
+          {installedApps.length} App{installedApps.length !== 1 && "s"} Found
+        </h2>
+
+        {/* 🔸 Shortcode Dropdown */}
+        <div className="flex items-center gap-2">
+          <label htmlFor="sort" className="text-gray-600 text-sm font-medium">
+            Sort By:
+          </label>
+          <select
+            id="sort"
+            value={sortOption}
+            onChange={(e) => handleSort(e.target.value)}
+            className="select select-bordered select-sm w-44"
+          >
+            <option value="default">Default</option>
+            <option value="name">Name (A–Z)</option>
+            <option value="size-asc">Size (Small → Large)</option>
+            <option value="size-desc">Size (Large → Small)</option>
+          </select>
+        </div>
+      </div>
+
+      {/* 🔹 Installed Apps List */}
+      {installedApps.length === 0 ? (
+        <p className="text-center text-gray-500">No apps installed yet.</p>
+      ) : (
+        <div className="grid gap-4">
+          {installedApps.map((app) => (
+            <div
+              key={app.id}
+              className="flex flex-col sm:flex-row items-center justify-between bg-base-200 p-4 rounded-xl shadow-sm"
+            >
+              {/* Left Info Section */}
+              <div className="flex items-center gap-4 w-full sm:w-auto">
+                <img
+                  src={app.image}
+                  alt={app.title}
+                  className="w-16 h-16 rounded-xl object-cover"
+                />
+                <div>
+                  <h3 className="font-bold text-lg">{app.title}</h3>
+                  <p className="text-sm text-gray-500">{app.size} MB</p>
+                  <div className="flex gap-2 mt-1 text-sm text-gray-600">
+                    <span className="flex items-center gap-1">
+                      <FaDownload /> {app.downloads}
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <FaStar className="text-yellow-500" /> {app.ratingAvg}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Uninstall Button */}
+              <button
+                onClick={() => handleUninstall(app.id, app.title)}
+                className="btn btn-error btn-sm mt-3 sm:mt-0"
+              >
+                Uninstall
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default MyInstallationPage;

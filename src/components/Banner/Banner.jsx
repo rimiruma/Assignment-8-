@@ -1,4 +1,5 @@
-import { FaReact } from "react-icons/fa";
+import { FaGooglePlay } from "react-icons/fa6";
+import { FaAppStore } from "react-icons/fa";
 import HeroImage from "../../assets/hero.png";
 
 const Banner = () => {
@@ -22,8 +23,8 @@ const Banner = () => {
 
         {/* Buttons */}
         <div className="flex justify-center gap-4 mb-16">
-          <button className="btn btn-outline btn-primary">Google Play</button>
-          <button className="btn btn-primary">App Store</button>
+          <button className="btn btn-outline btn-primary"><FaGooglePlay className="text-lg" /> Google Play</button>
+          <button className="btn btn-primary"><FaAppStore className="text-lg" /> App Store</button>
         </div>
 
         {/* Phone Demo Image */}

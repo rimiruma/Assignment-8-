@@ -2,7 +2,6 @@ import { Link } from "react-router"; // ✅ use react-router-dom, not react-rout
 import App from "../App/App";
 import { useEffect, useState } from "react";
 
-// Reusable spinner
 const LoadingSpinner = () => {
   return (
     <div className="flex justify-center items-center min-h-[50vh]">
@@ -15,22 +14,19 @@ const Apps = ({ data }) => {
   const [trendingApps, setTrendingApps] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // Simulate loading / data delay
   useEffect(() => {
     if (data && data.length > 0) {
       setTimeout(() => {
         setTrendingApps(data.slice(0, 8));
         setLoading(false);
-      }, 600); // ⏳ smooth delay for loading effect
+      }, 600); 
     }
   }, [data]);
 
-  // 🌀 Show spinner while loading
   if (loading) {
     return <LoadingSpinner />;
   }
 
-  // 🟩 Render trending apps
   return (
     <div className="px-6 py-10">
       <div className="text-center mb-10">
@@ -48,7 +44,7 @@ const Apps = ({ data }) => {
 
       <div className="flex justify-center mt-10">
         <Link to="/allApps">
-          <button className="btn btn-primary px-6">Show All</button>
+          <button className="btn text-white bg-linear-to-r from-[#632EE3] to-[#9F62F2] px-20">Show All</button>
         </Link>
       </div>
     </div>

@@ -4,6 +4,7 @@ import ErrorPage from "../ErrorPage/ErrorPage";
 import Home from "../Home/Home";
 import AppDetails from "../AppDetails/AppDetails";
 import AllAppPage from "../AllAppPage/AllAppPage";
+import MyInstallationPage from "../MyInstallationPage/MyInstallationPage";
 
 export const router = createBrowserRouter([
   {
@@ -24,6 +25,10 @@ export const router = createBrowserRouter([
       {
         path: "/allApps",
         Component: AllAppPage,
+      },
+      {
+        path: "/installation",
+        Component: MyInstallationPage,
       },
     ],
   },
