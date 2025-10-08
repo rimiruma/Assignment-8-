@@ -1,16 +1,20 @@
-import { FaReact } from "react-icons/fa";
+
 import { FaGithub } from "react-icons/fa";
 import logo from "../../assets/logo.png";
+import { Link } from "react-router";
 
 const Navbar = () => {
+  
   return (
     <div className="navbar bg-base-100 shadow-md px-4 md:px-8 sticky top-0 z-50">
       {/* Left Section */}
       <div className="navbar-start flex items-center gap-2">
         <img src={logo} alt="logo" className="w-10 h-10" />
+        <Link to="/">
         <a className="btn btn-ghost text-xl font-bold normal-case text-primary">
           HERO.IO
         </a>
+        </Link>
       </div>
 
       {/* Center Menu */}
