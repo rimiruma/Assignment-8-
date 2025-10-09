@@ -12,7 +12,6 @@ import {
   Cell,
 } from "recharts";
 
-// 🔹 Loading Spinner Component
 const LoadingSpinner = () => (
   <div className="flex justify-center items-center min-h-[60vh]">
     <span className="loading loading-ring loading-lg text-primary"></span>
@@ -26,7 +25,6 @@ const AppDetails = () => {
   const [app, setApp] = useState(null);
   const [isInstalled, setIsInstalled] = useState(false);
 
-  // 🟦 Simulate Loading and Check Installed
   useEffect(() => {
     if (apps && apps.length > 0) {
       setTimeout(() => {
@@ -47,7 +45,6 @@ const AppDetails = () => {
 
   const { title, image, downloads, ratingAvg, description, companyName, size, ratings } = app;
 
-  // ✅ Use Ratings Data (from your JSON)
   const ratingsData = ratings || [
     { name: "1 star", count: 510 },
     { name: "2 star", count: 800 },
@@ -56,7 +53,6 @@ const AppDetails = () => {
     { name: "5 star", count: 17690 },
   ];
 
-  // ✅ Install Function
   const handleInstall = () => {
     const installedApps = JSON.parse(localStorage.getItem("installedApps")) || [];
     const alreadyInstalled = installedApps.some((a) => a.id === app.id);
@@ -71,7 +67,6 @@ const AppDetails = () => {
     }
   };
 
-  // ✅ Uninstall Function
   const handleUninstall = () => {
     const installedApps = JSON.parse(localStorage.getItem("installedApps")) || [];
     const updated = installedApps.filter((a) => a.id !== app.id);
@@ -82,9 +77,7 @@ const AppDetails = () => {
 
   return (
     <div className="max-w-6xl mx-auto py-10 px-6">
-      {/* 🔹 Top Section (Image Left / Info Right) */}
       <div className="grid md:grid-cols-2 gap-10 items-center mb-10">
-        {/* Left Image */}
         <div>
           <img
             src={image}
@@ -93,7 +86,6 @@ const AppDetails = () => {
           />
         </div>
 
-        {/* Right Info */}
         <div>
           <h1 className="text-3xl font-bold text-gray-800 mb-3">{title}</h1>
           <p className="text-gray-600 mb-2 italic">
@@ -111,7 +103,6 @@ const AppDetails = () => {
             <p>{size} MB</p>
           </div>
 
-          {/* 🔘 Install Button */}
           <div className="mt-6">
             {isInstalled ? (
               <button
@@ -133,7 +124,6 @@ const AppDetails = () => {
         </div>
       </div>
 
-      {/* 📊 Ratings Chart */}
       <div className="bg-base-200 p-6 rounded-2xl shadow-sm mb-10">
         <h3 className="text-xl font-semibold mb-4">Ratings</h3>
         <ResponsiveContainer width="100%" height={250}>
@@ -159,7 +149,6 @@ const AppDetails = () => {
         </ResponsiveContainer>
       </div>
 
-      {/* 🧾 Description Section */}
       <div>
         <h3 className="text-2xl font-bold mb-4">Description</h3>
         <p className="text-gray-700 leading-relaxed mb-4">

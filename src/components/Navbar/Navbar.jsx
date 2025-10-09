@@ -33,7 +33,6 @@ const Navbar = () => {
 
   return (
     <div className="navbar bg-base-100 shadow-md px-4 md:px-8 sticky top-0 z-50">
-      {/* Left Section */}
       <div className="navbar-start flex items-center gap-2">
         <img src={logo} alt="logo" className="w-10 h-10" />
         <NavLink
@@ -44,12 +43,10 @@ const Navbar = () => {
         </NavLink>
       </div>
 
-      {/* Center Menu */}
       <div className="navbar-center hidden lg:flex">
         <ul className="menu menu-horizontal px-1 font-semibold">{links}</ul>
       </div>
 
-      {/* Right Section */}
       <div className="navbar-end">
         <a
           href="https://github.com/rimiruma"

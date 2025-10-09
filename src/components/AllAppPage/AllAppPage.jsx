@@ -1,10 +1,9 @@
 import { useEffect, useState } from "react";
 import { FaDownload, FaStar } from "react-icons/fa";
-import { Link } from "react-router"; // ✅ Correct import
+import { Link } from "react-router";
 import { toast } from "react-toastify";
-import ErrorPage from "../ErrorPage/ErrorPage"; // ✅ import the ErrorPage
+import ErrorPage from "../ErrorPage/ErrorPage";
 
-// A simple, beautiful loading spinner
 const LoadingSpinner = () => {
   return (
     <div className="flex justify-center items-center min-h-[60vh]">
@@ -19,7 +18,6 @@ const AllAppPage = () => {
   const [filtered, setFiltered] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // 🟦 Fetch all apps
   useEffect(() => {
     setLoading(true);
     fetch("/appsData.json")
@@ -35,7 +33,6 @@ const AllAppPage = () => {
       });
   }, []);
 
-  // 🟨 Filter by search
   useEffect(() => {
     if (!apps.length) return;
 
@@ -52,17 +49,14 @@ const AllAppPage = () => {
     return () => clearTimeout(timeout);
   }, [search, apps]);
 
-  // 🌀 Loading spinner
   if (loading) {
     return <LoadingSpinner />;
   }
 
-  // 🟥 Show Error Page if no filtered results
   if (search && filtered.length === 0) {
     return <ErrorPage />;
   }
 
-  // 🟩 Render results
   return (
     <div className="px-6 py-10">
       <div className="flex flex-col md:flex-row justify-between items-center mb-6">
