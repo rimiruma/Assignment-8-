@@ -6,13 +6,11 @@ const MyInstallationPage = () => {
   const [installedApps, setInstalledApps] = useState([]);
   const [sortOption, setSortOption] = useState("default");
 
-  // 🟩 Load installed apps from localStorage
   useEffect(() => {
     const storedApps = JSON.parse(localStorage.getItem("installedApps")) || [];
     setInstalledApps(storedApps);
   }, []);
 
-  // 🟥 Uninstall Function
   const handleUninstall = (id, title) => {
     const updated = installedApps.filter((a) => a.id !== id);
     localStorage.setItem("installedApps", JSON.stringify(updated));
@@ -20,7 +18,6 @@ const MyInstallationPage = () => {
     toast.warn(`${title} uninstalled.`);
   };
 
-  // 🔹 Sort logic
   const handleSort = (option) => {
     let sortedApps = [...installedApps];
 
@@ -38,13 +35,17 @@ const MyInstallationPage = () => {
 
   return (
     <div className="max-w-6xl mx-auto py-10 px-6">
-      {/* 🔹 Header Row */}
+         <div className="text-center mb-10">
+        <h1 className="text-3xl font-bold text-gray-800">Your Installed Apps</h1>
+        <p className="text-gray-500 mt-2">
+          Explore all trending apps on the market developed by us
+        </p>
+      </div>
       <div className="flex flex-col md:flex-row justify-between items-center mb-8">
         <h2 className="text-2xl font-semibold text-gray-800 mb-3 md:mb-0">
           {installedApps.length} App{installedApps.length !== 1 && "s"} Found
         </h2>
 
-        {/* 🔸 Shortcode Dropdown */}
         <div className="flex items-center gap-2">
           <label htmlFor="sort" className="text-gray-600 text-sm font-medium">
             Sort By:
@@ -63,7 +64,6 @@ const MyInstallationPage = () => {
         </div>
       </div>
 
-      {/* 🔹 Installed Apps List */}
       {installedApps.length === 0 ? (
         <p className="text-center text-gray-500">No apps installed yet.</p>
       ) : (
@@ -73,7 +73,6 @@ const MyInstallationPage = () => {
               key={app.id}
               className="flex flex-col sm:flex-row items-center justify-between bg-base-200 p-4 rounded-xl shadow-sm"
             >
-              {/* Left Info Section */}
               <div className="flex items-center gap-4 w-full sm:w-auto">
                 <img
                   src={app.image}
@@ -94,10 +93,9 @@ const MyInstallationPage = () => {
                 </div>
               </div>
 
-              {/* Right Uninstall Button */}
               <button
                 onClick={() => handleUninstall(app.id, app.title)}
-                className="btn btn-error btn-sm mt-3 sm:mt-0"
+                className="btn bg-red-700 px-6 text-white btn-sm mt-3 sm:mt-0"
               >
                 Uninstall
               </button>

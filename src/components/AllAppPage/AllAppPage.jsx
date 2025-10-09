@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { FaDownload, FaStar } from "react-icons/fa";
-import { Link } from "react-router"; // ✅ make sure to use react-router-dom
+import { Link } from "react-router"; // ✅ Correct import
 import { toast } from "react-toastify";
+import ErrorPage from "../ErrorPage/ErrorPage"; // ✅ import the ErrorPage
 
 // A simple, beautiful loading spinner
 const LoadingSpinner = () => {
@@ -16,9 +17,9 @@ const AllAppPage = () => {
   const [apps, setApps] = useState([]);
   const [search, setSearch] = useState("");
   const [filtered, setFiltered] = useState([]);
-  const [loading, setLoading] = useState(true); // ✅ Track loading state
+  const [loading, setLoading] = useState(true);
 
-  // 🟦 Fetch all apps on mount
+  // 🟦 Fetch all apps
   useEffect(() => {
     setLoading(true);
     fetch("/appsData.json")
@@ -34,32 +35,34 @@ const AllAppPage = () => {
       });
   }, []);
 
-  // 🟨 Handle search filtering
+  // 🟨 Filter by search
   useEffect(() => {
     if (!apps.length) return;
-    setLoading(true);
 
     const timeout = setTimeout(() => {
       const results = apps.filter((app) =>
         app.title.toLowerCase().includes(search.toLowerCase())
       );
       setFiltered(results);
-      setLoading(false);
-
       if (search && results.length === 0) {
         toast.error("No App Found");
       }
-    }, 400); // slight delay to make loading feel natural
+    }, 400);
 
     return () => clearTimeout(timeout);
   }, [search, apps]);
 
-  // 🌀 Show spinner while loading
+  // 🌀 Loading spinner
   if (loading) {
     return <LoadingSpinner />;
   }
 
-  // 🟩 Render app cards
+  // 🟥 Show Error Page if no filtered results
+  if (search && filtered.length === 0) {
+    return <ErrorPage />;
+  }
+
+  // 🟩 Render results
   return (
     <div className="px-6 py-10">
       <div className="flex flex-col md:flex-row justify-between items-center mb-6">
@@ -76,37 +79,34 @@ const AllAppPage = () => {
         />
       </div>
 
-      {filtered.length === 0 ? (
-        <p className="text-center text-gray-500">No apps found.</p>
-      ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {filtered.map((singleApp) => (
-            <Link key={singleApp.id} to={`/appDetails/${singleApp.id}`}>
-              <div className="card bg-base-100 shadow-md hover:shadow-xl transition-all cursor-pointer">
-                <figure className="p-4">
-                  <img
-                    src={singleApp.image}
-                    alt={singleApp.title}
-                    className="rounded-xl w-full h-48 object-cover"
-                  />
-                </figure>
-                <div className="card-body">
-                  <h2 className="card-title text-lg">{singleApp.title}</h2>
-                  <div className="flex justify-between text-sm text-gray-600 mt-2">
-                    <p className="flex items-center gap-1">
-                      <FaDownload className="text-green-500" />{" "}
-                      {singleApp.downloads}
-                    </p>
-                    <p className="flex items-center gap-1">
-                      <FaStar className="text-orange-400" /> {singleApp.ratingAvg}
-                    </p>
-                  </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {filtered.map((singleApp) => (
+          <Link key={singleApp.id} to={`/appDetails/${singleApp.id}`}>
+            <div className="card bg-base-100 shadow-md hover:shadow-xl transition-all cursor-pointer">
+              <figure className="p-4">
+                <img
+                  src={singleApp.image}
+                  alt={singleApp.title}
+                  className="rounded-xl w-full h-48 object-cover"
+                />
+              </figure>
+              <div className="card-body">
+                <h2 className="card-title text-lg">{singleApp.title}</h2>
+                <div className="flex justify-between text-sm text-gray-600 mt-2">
+                  <p className="flex items-center gap-1">
+                    <FaDownload className="text-green-500" />
+                    {singleApp.downloads}
+                  </p>
+                  <p className="flex items-center gap-1">
+                    <FaStar className="text-orange-400" />
+                    {singleApp.ratingAvg}
+                  </p>
                 </div>
               </div>
-            </Link>
-          ))}
-        </div>
-      )}
+            </div>
+          </Link>
+        ))}
+      </div>
     </div>
   );
 };

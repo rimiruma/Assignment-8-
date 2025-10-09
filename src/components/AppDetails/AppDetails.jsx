@@ -116,7 +116,7 @@ const AppDetails = () => {
             {isInstalled ? (
               <button
                 onClick={handleUninstall}
-                className="btn btn-error w-full md:w-auto"
+                className="btn bg-red-700 px-6 text-white w-full md:w-auto"
               >
                 Uninstall
               </button>
