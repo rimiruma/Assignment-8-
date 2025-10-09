@@ -59,6 +59,12 @@ const AllAppPage = () => {
 
   return (
     <div className="px-6 py-10">
+      <div className="text-center mb-10">
+          <h1 className="text-3xl font-bold text-gray-800">Our All Applications</h1>
+          <p className="text-gray-500 mt-2">
+           Explore All Apps on the Market developed by us. We code for Millions
+          </p>
+        </div>
       <div className="flex flex-col md:flex-row justify-between items-center mb-6">
         <h1 className="text-2xl font-semibold text-gray-800">
           Total Apps: {filtered.length}
