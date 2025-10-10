@@ -62,7 +62,7 @@ const AppDetails = () => {
   const handleInstall = () => {
     if (installing || isInstalled) return;
 
-    setInstalling(true); // start loading
+    setInstalling(true);
 
     setTimeout(() => {
       const installedApps = JSON.parse(localStorage.getItem("installedApps")) || [];
@@ -77,8 +77,8 @@ const AppDetails = () => {
         toast.info("App is already installed.");
       }
 
-      setInstalling(false); // stop loading
-    }, 2000); // fake 2s loading
+      setInstalling(false);
+    }, 2000);
   };
 
   const handleUninstall = () => {

@@ -17,7 +17,6 @@ const AllAppPage = () => {
   const [loading, setLoading] = useState(true);
   const [searchLoading, setSearchLoading] = useState(false); // NEW
 
-  // Initial data load
   useEffect(() => {
     setLoading(true);
     fetch("/appsData.json")
@@ -33,7 +32,6 @@ const AllAppPage = () => {
       });
   }, []);
 
-  // Search filtering with loading animation
   useEffect(() => {
     if (!apps.length) return;
 
