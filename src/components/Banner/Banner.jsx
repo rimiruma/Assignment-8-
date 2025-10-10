@@ -31,31 +31,31 @@ const Banner = () => {
           />
         </div>
       </div>
-      <div className=" h-[200px] bg-gradient-to-r from-[#632EE3] to-[#9F62F2] flex flex-col justify-start px-6 py-4">
-        <h1 className="text-center text-white text-xl font-semibold mb-6">
-          Trusted by Millions, Built for You
-        </h1>
+      <div className="bg-gradient-to-r from-[#632EE3] to-[#9F62F2] py-12 px-4 md:px-10">
+  <h1 className="text-center text-white text-2xl md:text-3xl font-bold mb-10">
+    Trusted By Millions, Built For You
+  </h1>
 
-        <div className="flex justify-around text-white">
-          <div className="text-center">
-            <p className="font-medium">Total Downloads</p>
-            <p className="text-2xl font-bold">29.6M</p>
-            <p className="text-sm opacity-80">21% more than last month</p>
-          </div>
+  <div className="flex flex-col md:flex-row justify-center items-center gap-10 md:gap-24 text-white text-center">
+    <div className="flex flex-col items-center">
+      <p className="text-base opacity-90">Total Downloads</p>
+      <h2 className="text-4xl md:text-5xl font-extrabold my-1">29.6M</h2>
+      <p className="text-sm opacity-80">21% More Than Last Month</p>
+    </div>
 
-          <div className="text-center">
-            <p className="font-medium">Total Reviews</p>
-            <p className="text-2xl font-bold">906K</p>
-            <p className="text-sm opacity-80">46% more than last month</p>
-          </div>
+    <div className="flex flex-col items-center">
+      <p className="text-base opacity-90">Total Reviews</p>
+      <h2 className="text-4xl md:text-5xl font-extrabold my-1">906K</h2>
+      <p className="text-sm opacity-80">46% More Than Last Month</p>
+    </div>
 
-          <div className="text-center">
-            <p className="font-medium">Active Apps</p>
-            <p className="text-2xl font-bold">132+</p>
-            <p className="text-sm opacity-80">31 more will launch</p>
-          </div>
-        </div>
-      </div>
+    <div className="flex flex-col items-center">
+      <p className="text-base opacity-90">Active Apps</p>
+      <h2 className="text-4xl md:text-5xl font-extrabold my-1">132+</h2>
+      <p className="text-sm opacity-80">31 More Will Launch</p>
+    </div>
+  </div>
+</div>
     </section>
   );
 };
