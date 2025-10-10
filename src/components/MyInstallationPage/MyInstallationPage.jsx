@@ -15,7 +15,7 @@ const MyInstallationPage = () => {
     const updated = installedApps.filter((a) => a.id !== id);
     localStorage.setItem("installedApps", JSON.stringify(updated));
     setInstalledApps(updated);
-    toast.warn(`${title} uninstalled.`);
+    toast.warn(`${title} installed.`);
   };
 
   const handleSort = (option) => {
@@ -47,19 +47,15 @@ const MyInstallationPage = () => {
         </h2>
 
         <div className="flex items-center gap-2">
-          <label htmlFor="sort" className="text-gray-600 text-sm font-medium">
-            Sort By:
-          </label>
           <select
             id="sort"
             value={sortOption}
             onChange={(e) => handleSort(e.target.value)}
             className="select select-bordered select-sm w-44"
           >
-            <option value="default">Default</option>
-            <option value="name">Name (A–Z)</option>
-            <option value="size-asc">Size (Small → Large)</option>
-            <option value="size-desc">Size (Large → Small)</option>
+            <option value="default">Sort By Size</option>
+            <option value="size-asc">(High → Low)</option>
+            <option value="size-desc">(Low → High)</option>
           </select>
         </div>
       </div>

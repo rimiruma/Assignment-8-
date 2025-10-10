@@ -23,6 +23,7 @@ const AppDetails = () => {
   const { id } = useParams();
   const apps = useLoaderData();
   const [loading, setLoading] = useState(true);
+  const [installing, setInstalling] = useState(false); // NEW STATE
   const [app, setApp] = useState(null);
   const [isInstalled, setIsInstalled] = useState(false);
 
@@ -48,36 +49,43 @@ const AppDetails = () => {
   if (!app)
     return <p className="text-center text-red-500 mt-10">App not found.</p>;
 
-  const { title, image, downloads, ratingAvg, description, companyName, size, ratings } = app;
+  const { title, image, downloads, ratingAvg, companyName, ratings } = app;
 
-  // ✅ Reverse the ratings data
   const ratingsData = (ratings || [
     { name: "1 star", count: 510 },
     { name: "2 star", count: 800 },
     { name: "3 star", count: 2300 },
     { name: "4 star", count: 7400 },
     { name: "5 star", count: 17690 },
-  ]).slice().reverse(); // ← This reverses the order safely without mutating
+  ]).slice().reverse();
 
   const handleInstall = () => {
-    const installedApps = JSON.parse(localStorage.getItem("installedApps")) || [];
-    const alreadyInstalled = installedApps.some((a) => a.id === app.id);
+    if (installing || isInstalled) return;
 
-    if (!alreadyInstalled) {
-      installedApps.push(app);
-      localStorage.setItem("installedApps", JSON.stringify(installedApps));
-      toast.success(`${title} installed successfully!`);
-      setIsInstalled(true);
-    } else {
-      toast.info("App is already installed.");
-    }
+    setInstalling(true); // start loading
+
+    setTimeout(() => {
+      const installedApps = JSON.parse(localStorage.getItem("installedApps")) || [];
+      const alreadyInstalled = installedApps.some((a) => a.id === app.id);
+
+      if (!alreadyInstalled) {
+        installedApps.push(app);
+        localStorage.setItem("installedApps", JSON.stringify(installedApps));
+        toast.success(`${title} installed successfully!`);
+        setIsInstalled(true);
+      } else {
+        toast.info("App is already installed.");
+      }
+
+      setInstalling(false); // stop loading
+    }, 2000); // fake 2s loading
   };
 
   const handleUninstall = () => {
     const installedApps = JSON.parse(localStorage.getItem("installedApps")) || [];
     const updated = installedApps.filter((a) => a.id !== app.id);
     localStorage.setItem("installedApps", JSON.stringify(updated));
-    toast.warn(`${title} uninstalled.`);
+    toast.warn(`${title} installed.`);
     setIsInstalled(false);
   };
 
@@ -95,24 +103,25 @@ const AppDetails = () => {
         <div>
           <h1 className="text-3xl font-bold text-gray-800 mb-3">{title}</h1>
           <p className="text-gray-600 mb-2 italic">
-            Developed by <span className="font-medium text-primary">{companyName}</span>
+            Developed by{" "}
+            <span className="font-medium text-primary">{companyName}</span>
           </p>
           <div className="divider"></div>
 
           <div className="grid grid-cols-3 gap-5 text-center mt-5">
-            <div className="">
+            <div>
               <FaDownload className="text-green-500 text-3xl mx-auto mb-2" />
               <p className="font-semibold">Downloads</p>
               <span className="text-lg font-black text-gray-600">{downloads}+</span>
             </div>
 
-            <div className="">
+            <div>
               <FaStar className="text-yellow-400 text-3xl mx-auto mb-2" />
               <p className="font-semibold">Avg Rating</p>
               <span className="text-lg font-black text-gray-600">{ratingAvg}</span>
             </div>
 
-            <div className="">
+            <div>
               <AiTwotoneLike className="text-primary text-3xl mx-auto mb-2" />
               <p className="font-semibold">Total Reviews</p>
               <span className="text-lg font-black text-gray-600">54k</span>
@@ -123,22 +132,39 @@ const AppDetails = () => {
             {isInstalled ? (
               <button
                 onClick={handleUninstall}
-                className="btn bg-red-700 px-20 text-white"
+                className="btn bg-red-700 text-white w-full md:w-auto"
               >
-                Uninstall
+                installed
               </button>
             ) : (
               <button
                 onClick={handleInstall}
-                className="btn btn-primary flex items-center justify-center gap-2 w-full md:w-auto"
+                disabled={installing || isInstalled}
+                className={`btn w-full md:w-auto flex items-center justify-center gap-2 ${
+                  installing
+                    ? "btn-warning"
+                    : isInstalled
+                    ? "btn-disabled bg-gray-400 text-white"
+                    : "btn-primary"
+                }`}
               >
-                <FaReact className="text-cyan-400 text-xl animate-spin-slow" />
-                Install Now (291 MB)
+                {installing ? (
+                  <>
+                    <span className="loading loading-spinner"></span>
+                    Installing...
+                  </>
+                ) : (
+                  <>
+                    <FaReact className="text-cyan-400 text-xl animate-spin-slow" />
+                    Install Now (291 MB)
+                  </>
+                )}
               </button>
             )}
           </div>
         </div>
       </div>
+
       <div className="divider"></div>
 
       <div className="bg-base-200 p-6 rounded-2xl shadow-sm mb-10">
@@ -166,31 +192,12 @@ const AppDetails = () => {
         </ResponsiveContainer>
       </div>
       <div className="divider"></div>
-
       <div>
-        <h3 className="text-2xl font-bold mb-4">Description</h3>
-        <p className="text-gray-700 leading-relaxed mb-4">
-          This focus app takes the proven Pomodoro technique and makes it even more practical for modern lifestyles. Instead of just setting a timer, it builds a complete environment for deep work, minimizing distractions and maximizing concentration. Users can create custom work and break intervals, track how many sessions they complete each day, and review detailed statistics about their focus habits over time. The design is minimal and calming, reducing cognitive load so you can focus entirely on the task at hand. Notifications gently let you know when to pause and when to resume, helping you maintain a healthy rhythm between work and rest.
-        </p>
-        <p className="text-gray-700 leading-relaxed mb-4">A unique feature of this app is the integration of task lists with timers. You can assign each task to a specific Pomodoro session, making your schedule more structured. The built-in analytics show not only how much time you’ve worked but also which tasks consumed the most energy. This allows you to reflect on your efficiency and adjust your workflow accordingly. The app also includes optional background sounds such as white noise, nature sounds, or instrumental music to create a distraction-free atmosphere.
-        </p>
-        <p className="text-gray-700 leading-relaxed mb-4">For people who struggle with procrastination, the app provides motivational streaks and achievements. Completing multiple Pomodoro sessions unlocks milestones, giving a sense of accomplishment. This gamified approach makes focusing more engaging and less like a chore. Whether you’re studying for exams, coding, writing, or handling office work, the app adapts to your routine. By combining focus tracking, task management, and motivational tools, this Pomodoro app ensures that you not only work harder but also smarter. It is a personal trainer for your brain, keeping you disciplined, refreshed, and productive throughout the day.</p>
-        <p className="text-gray-700 leading-relaxed mb-4">
-          Users can create custom work and break intervals, track focus sessions, and review
-          detailed statistics about their performance over time. The calm, minimal design
-          keeps your attention on tasks that matter.
-        </p>
-        <p className="text-gray-700 leading-relaxed mb-4">
-          The app also includes motivational streak tracking, background soundscapes, and
-          a personalized dashboard that adapts to your workflow. Notifications gently guide
-          you when to pause and when to resume, maintaining a healthy rhythm between work
-          and rest.
-        </p>
-        <p className="text-gray-700 leading-relaxed">
-          Whether you're a student, developer, or professional, this app becomes your focus
-          companion—helping you build discipline and flow every day.
-        </p>
-      </div>
+      <p className="text-gray-700 leading-relaxed mb-4"> This focus app takes the proven Pomodoro technique and makes it even more practical for modern lifestyles. Instead of just setting a timer, it builds a complete environment for deep work, minimizing distractions and maximizing concentration. Users can create custom work and break intervals, track how many sessions they complete each day, and review detailed statistics about their focus habits over time. The design is minimal and calming, reducing cognitive load so you can focus entirely on the task at hand. Notifications gently let you know when to pause and when to resume, helping you maintain a healthy rhythm between work and rest. </p>
+
+       <p className="text-gray-700 leading-relaxed mb-4">A unique feature of this app is the integration of task lists with timers. You can assign each task to a specific Pomodoro session, making your schedule more structured. The built-in analytics show not only how much time you’ve worked but also which tasks consumed the most energy. This allows you to reflect on your efficiency and adjust your workflow accordingly. The app also includes optional background sounds such as white noise, nature sounds, or instrumental music to create a distraction-free atmosphere. </p>
+        <p className="text-gray-700 leading-relaxed mb-4">For people who struggle with procrastination, the app provides motivational streaks and achievements. Completing multiple Pomodoro sessions unlocks milestones, giving a sense of accomplishment. This gamified approach makes focusing more engaging and less like a chore. Whether you’re studying for exams, coding, writing, or handling office work, the app adapts to your routine. By combining focus tracking, task management, and motivational tools, this Pomodoro app ensures that you not only work harder but also smarter. It is a personal trainer for your brain, keeping you disciplined, refreshed, and productive throughout the day.</p> <p className="text-gray-700 leading-relaxed mb-4"> Users can create custom work and break intervals, track focus sessions, and review detailed statistics about their performance over time. The calm, minimal design keeps your attention on tasks that matter. </p>
+        </div>
     </div>
   );
 };
